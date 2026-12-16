@@ -123,7 +123,7 @@ def run_calculate_SI(cfg: DictConfig) -> None:
                 logger.info(f"The unprocessed signal HASPI score is {si_unproc}")
                 unproc_csv_lines.append([scene, listener_id, str(si_unproc)])
 
-    with si_file.open("w", encoding="utf-8") as csv_f:
+    with si_file.open("w", encoding="utf-8", newline="") as csv_f:
         csv_writer = csv.writer(
             csv_f, delimiter=",", quotechar='"', quoting=csv.QUOTE_MINIMAL
         )
@@ -134,7 +134,7 @@ def run_calculate_SI(cfg: DictConfig) -> None:
     logger.info("si.csv exists, and the average HASPI scores is %.4f", ave_score)
 
     if cfg.evaluate.cal_unprocessed_si:
-        with unproc_si_file.open("w", encoding="utf-8") as csv_f:
+        with unproc_si_file.open("w", encoding="utf-8", newline="") as csv_f:
             csv_writer = csv.writer(
                 csv_f, delimiter=",", quotechar='"', quoting=csv.QUOTE_MINIMAL
             )
