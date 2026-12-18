@@ -9,6 +9,7 @@ from clarity.engine.system import System
 
 
 def make_system():
+    """Build a scalar identity model with a trainable weight."""
     model = torch.nn.Linear(1, 1, bias=False)
     torch.nn.init.ones_(model.weight)
     optimizer = torch.optim.SGD(model.parameters(), lr=0.1)
@@ -16,6 +17,7 @@ def make_system():
 
 
 def test_training_and_validation_loss():
+    """Check the batch loss and the metric logged for each phase."""
     system = make_system()
     batch = torch.tensor([[1.0], [3.0]]), torch.tensor([[2.0], [0.0]])
 
@@ -30,11 +32,13 @@ def test_training_and_validation_loss():
 
 
 def test_configure_optimizers_without_scheduler():
+    """Return the optimizer directly when no schedule is set."""
     system = make_system()
     assert system.configure_optimizers() is system.optimizer
 
 
 def test_plateau_scheduler_monitors_validation_loss():
+    """Use the same validation metric that the training wrapper logs."""
     system = make_system()
     scheduler = ReduceLROnPlateau(system.optimizer)
     system.scheduler = scheduler
@@ -46,6 +50,7 @@ def test_plateau_scheduler_monitors_validation_loss():
 
 
 def test_scheduler_dictionaries():
+    """Preserve custom monitors and translate legacy batch intervals."""
     system = make_system()
     plateau = ReduceLROnPlateau(system.optimizer)
     step = StepLR(system.optimizer, step_size=10)
