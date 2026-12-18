@@ -10,6 +10,8 @@ from torch.optim.lr_scheduler import ReduceLROnPlateau
 
 
 class System(pl.LightningModule):
+    default_monitor: str = "val_loss"
+
     def __init__(
         self,
         model,
