@@ -8,7 +8,7 @@ For more information about the CPC3 please [visit](https://claritychallenge.org/
 
 ### 1.1 Obtaining the CPC3 data
 
-To download the CPC3 data, please follow the instructions on the [download page](https://claritychallenge.org/docs/cpc3/taking_part/cpc3_download) of the challenge website.
+To download the CPC3 data, please follow the instructions on the [download page](https://claritychallenge.org/docs/cpc3/cpc3_download) of the challenge website.
 
 The data will download into two package files called `clarity_CPC3_data.v1_1.tar.gz` and `clarity_CPC3_data.dev.v1_0.tar.gz.
 
@@ -35,6 +35,15 @@ clarity_CPC3_data/
 │       └── signals/
 └── manifest/
 ```
+
+#### Listener metadata
+
+The CPC3 archives provide hearing impairment severity and omit `listeners.json` and individual listener audiograms. The HASPI baseline selects a standard audiogram for each severity level. [CPC3 baseline system](https://claritychallenge.org/docs/cpc3/cpc3_baseline)
+
+- For training, `metadata/listeners.csv` maps `listener_id` to `severity`. `compute_haspi.py` extracts the listener ID from the signal name.
+- For development, `metadata/CPC3.dev.json` gives the severity of each signal in its `hearing_loss` field.
+
+Both paths are relative to the `clarity_data` directory. See the [CPC3 data specification](https://claritychallenge.org/docs/cpc3/cpc3_data) for the metadata formats.
 
 ### 1.2 Demo data
 
